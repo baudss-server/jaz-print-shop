@@ -1,0 +1,295 @@
+/* assets/css/style.css */
+
+/*
+   This single CSS file now handles:
+   1. General, non-theme-specific styles (like font imports, layout adjustments).
+   2. Light mode styles (default).
+   3. Dark mode styles (applied when the 'dark-mode' class is on the body).
+*/
+
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap');
+
+.montserrat-font {
+    font-family: 'Montserrat', sans-serif;
+}
+.open-sans-font {
+    font-family: 'Open Sans', sans-serif;
+}
+
+/* --- Base/General Styles (apply regardless of theme) --- */
+body {
+    padding-top: 80px; /* Adjust if header height changes */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+h1 {
+    font-size: 3.5rem;
+}
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+}
+
+.btn {
+    border-radius: 50px;
+    padding: 0.75rem 2rem;
+}
+
+.nav-link {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+
+.social-icons a {
+    transition: transform 0.2s ease-in-out;
+}
+.social-icons a:hover {
+    transform: translateY(-3px);
+}
+
+/* Theme toggle button icon visibility */
+#theme-toggle .fa-sun, #theme-toggle .fa-moon {
+    transition: all 0.3s ease;
+}
+body.dark-mode #theme-toggle .fa-sun {
+    display: none;
+}
+body.dark-mode #theme-toggle .fa-moon {
+    display: inline-block;
+}
+body:not(.dark-mode) #theme-toggle .fa-sun {
+    display: inline-block;
+}
+body:not(.dark-mode) #theme-toggle .fa-moon {
+    display: none;
+}
+
+/* --- CSS Keyframes for Floating Animation --- */
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    50% {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+    }
+    100% {
+        transform: translateY(0px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+}
+
+/* --- Apply Floating Animation to Hero Section Image ONLY --- */
+.hero-section img {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* --- Service Cards - NO Floating Animation --- */
+.service-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 1rem 3rem rgba(0,0,0,0.15) !important;
+}
+
+/* --- Light Mode Styles (Default) --- */
+body {
+    background-color: #f8f9fa;
+    color: #343a40;
+}
+
+header {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e9ecef;
+}
+header .navbar-brand .text-dark {
+    color: #212529 !important;
+}
+header .nav-link {
+    color: #495057 !important;
+}
+header .nav-link:hover {
+    color: #007bff !important;
+}
+header .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 0, 0, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.hero-section.bg-primary {
+    background-color: #007bff !important;
+}
+.hero-section .btn-warning {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #212529;
+}
+.hero-section .btn-warning:hover {
+    background-color: #e0a800;
+    border-color: #c69500;
+}
+
+.service-card {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    color: #343a40;
+}
+.service-card .fa-4x {
+    color: #007bff;
+}
+
+.bg-light {
+    background-color: #f8f9fa !important;
+}
+
+.cta-section .btn-warning {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #212529;
+}
+.cta-section .btn-warning:hover {
+    background-color: #e0a800;
+    border-color: #c69500;
+}
+
+footer {
+    background-color: #212529 !important;
+    color: #adb5bd !important;
+}
+footer .social-icons a {
+    color: #ffffff !important;
+}
+footer .social-icons a:hover {
+    color: #007bff !important;
+}
+
+/* Offcanvas styles for Light Mode */
+.offcanvas-body .nav-link {
+    color: #343a40 !important;
+}
+.offcanvas-body .nav-link:hover {
+    color: #007bff !important;
+}
+
+/* --- Dark Mode Styles (Applied when body has 'dark-mode' class) --- */
+body.dark-mode {
+    background-color: #212529;
+    color: #e9ecef;
+}
+
+body.dark-mode header {
+    background-color: #343a40 !important;
+    border-bottom: 1px solid #495057;
+}
+body.dark-mode header .navbar-brand .text-dark {
+    color: #ffffff !important;
+}
+body.dark-mode header .nav-link {
+    color: #ced4da !important;
+}
+body.dark-mode header .nav-link:hover {
+    color: #6610f2 !important;
+}
+body.dark-mode header .navbar-toggler-icon {
+    filter: invert(1);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+body.dark-mode .hero-section.bg-primary {
+    background-color: #4b0d9e !important;
+}
+body.dark-mode .hero-section .btn-warning {
+    background-color: #ffd700;
+    border-color: #ffd700;
+    color: #212529;
+}
+body.dark-mode .hero-section .btn-warning:hover {
+    background-color: #e0bb00;
+    border-color: #c6a100;
+}
+
+body.dark-mode .service-card {
+    background-color: #343a40;
+    border: 1px solid #495057;
+    color: #e9ecef;
+}
+body.dark-mode .service-card .fa-4x {
+    color: #6610f2 !important;
+}
+
+body.dark-mode .bg-light {
+    background-color: #2c3034 !important;
+}
+body.dark-mode .bg-light h2,
+body.dark-mode .bg-light p,
+body.dark-mode .bg-light .btn-outline-primary {
+    color: #e9ecef !important;
+}
+body.dark-mode .bg-light .btn-outline-primary {
+    border-color: #6610f2 !important;
+}
+body.dark-mode .bg-light .btn-outline-primary:hover {
+    background-color: #6610f2 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .cta-section .btn-warning {
+    background-color: #ffd700;
+    border-color: #ffd700;
+    color: #212529;
+}
+body.dark-mode .cta-section .btn-warning:hover {
+    background-color: #e0bb00;
+    border-color: #c6a100;
+}
+
+body.dark-mode footer {
+    background-color: #1a1e21 !important;
+    color: #adb5bd !important;
+}
+body.dark-mode footer .social-icons a:hover {
+    color: #6610f2 !important;
+}
+
+/* Offcanvas styles for Dark Mode */
+body.dark-mode .offcanvas-header {
+    background-color: #212529 !important;
+    color: #e9ecef !important;
+}
+body.dark-mode .offcanvas-header .btn-close {
+    filter: invert(1);
+}
+body.dark-mode .offcanvas-body {
+    background-color: #2c3034 !important;
+}
+body.dark-mode .offcanvas-body .nav-link {
+    color: #ced4da !important;
+}
+body.dark-mode .offcanvas-body .nav-link:hover {
+    color: #6610f2 !important;
+}
+body.dark-mode .offcanvas-body .text-muted {
+    color: #adb5bd !important;
+}
+
+/* --- Responsive Adjustments for Offcanvas Width --- */
+/* This ensures the offcanvas has a standard width on mobile screens */
+@media (max-width: 991.98px) { /* Applies to screens smaller than 'lg' breakpoint */
+    .offcanvas-end {
+        width: 280px; /* Standard width for mobile sidebar */
+    }
+}
